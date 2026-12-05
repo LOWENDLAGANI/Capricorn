@@ -1,0 +1,21 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+/local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Toolchain logs (sandbox helper)
+*.log
+
+# Node / Cloud Functions
+node_modules/
+functions/lib/
+
+# OS
+.DS_Store
+Thumbs.db
