@@ -1,2 +1,0 @@
--keepattributes *Annotation*, InnerClasses
--keepclassmembers @kotlinx.serialization.Serializable class com.minetallest.capri.** { *** Companion; kotlinx.serialization.KSerializer serializer(...); }
