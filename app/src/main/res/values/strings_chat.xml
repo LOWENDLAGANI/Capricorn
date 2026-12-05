@@ -18,6 +18,8 @@
     <string name="chat_key_label">API key</string>
     <string name="chat_key_model">Model</string>
     <string name="chat_key_model_hint">Leave empty for the provider default</string>
+    <string name="chat_key_base">Server address</string>
+    <string name="chat_key_base_hint">OpenAI-compatible base URL, e.g. https://my-server/v1</string>
     <string name="chat_key_save">Save</string>
     <string name="chat_retry_remote">Check Firebase again</string>
     <string name="chat_config_loaded">From Firebase</string>

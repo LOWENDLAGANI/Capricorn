@@ -4,6 +4,7 @@ import com.minetallest.capri.data.Settings
 import com.minetallest.capri.data.json
 import com.minetallest.capri.platform.AiProvider
 import com.minetallest.capri.platform.CapriAi
+import com.minetallest.capri.platform.FirebaseAiConfig
 import kotlinx.serialization.json.jsonObject
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -58,6 +59,16 @@ class AiProviderTest {
         // Other providers keep the name-based filter and ignore "type"
         val plain = json.parseToJsonElement("""{"data":[{"id":"llama-3.3-70b-versatile"},{"id":"whisper-large-v3"}]}""").jsonObject
         assertEquals(listOf("llama-3.3-70b-versatile"), CapriAi.chatModels(AiProvider.GROQ, plain))
+    }
+
+    @Test fun firebaseConfigCanPointAtOwnEndpoint() {
+        // A node with a custom server: the address is used as given, minus the trailing slash
+        val cfg = json.decodeFromString(FirebaseAiConfig.Config.serializer(),
+            """{"key":"k","provider":"custom","base":"https://my-host/v1/","model":"m"}""")
+        assertEquals("https://my-host/v1", CapriAi.root(AiProvider.CUSTOM, cfg.base))
+        // A node written before base existed still decodes, and base never moves a named provider off its host
+        assertEquals("", json.decodeFromString(FirebaseAiConfig.Config.serializer(), """{"key":"k"}""").base)
+        assertEquals("https://api.groq.com/openai/v1", CapriAi.root(AiProvider.GROQ, cfg.base))
     }
 
     @Test fun aimlapiKeyStaysOnItsHostOnRedirect() {

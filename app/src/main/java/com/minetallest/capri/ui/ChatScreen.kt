@@ -97,7 +97,7 @@ fun ChatScreen(vm: ChatViewModel, onKey: () -> Unit) {
 private fun ChatHeader(vm: ChatViewModel, onKey: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val p = vm.provider
-    val fromFirebase = vm.config?.key?.isNotBlank() == true
+    val fromFirebase = vm.config?.let { it.key.isNotBlank() || it.base.isNotBlank() } == true
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         ChatOrb(40.dp, vm.busy); Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -247,6 +247,7 @@ fun ChatKeySheet(vm: ChatViewModel, onDismiss: () -> Unit) = CapriSheet(onDismis
     var prov by rememberSaveable { mutableStateOf(CapriAi.provider(s.aiProvider).id) }
     var key by remember(prov) { mutableStateOf(s.aiKeys[prov].orEmpty()) }
     var model by remember(prov) { mutableStateOf(s.aiModels[prov].orEmpty()) }
+    var base by remember(prov) { mutableStateOf(s.aiBaseUrl) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SheetTitle(stringResource(R.string.chat_key_title), Sym.Key, stringResource(R.string.chat_key_subtitle))
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -260,8 +261,11 @@ fun ChatKeySheet(vm: ChatViewModel, onDismiss: () -> Unit) = CapriSheet(onDismis
             OutlinedTextField(model, { model = it.trim() }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.chat_key_model)) },
                 placeholder = { Text(CapriAi.provider(prov).model) }, singleLine = true, shape = RoundedCornerShape(20.dp),
                 supportingText = { Text(stringResource(R.string.chat_key_model_hint)) })
+            if (prov == AiProvider.CUSTOM.id) OutlinedTextField(base, { base = it.trim() }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.chat_key_base)) },
+                placeholder = { Text("https://my-server/v1") }, singleLine = true, shape = RoundedCornerShape(20.dp),
+                supportingText = { Text(stringResource(R.string.chat_key_base_hint)) })
             if (vm.config?.key?.isNotBlank() == true) Text(stringResource(R.string.chat_config_loaded), style = MaterialTheme.typography.labelMedium, color = cs.primary)
-            CtaButton(stringResource(R.string.chat_key_save), { vm.saveLocalKey(prov, key, model); close() }, icon = Sym.Check)
+            CtaButton(stringResource(R.string.chat_key_save), { vm.saveLocalKey(prov, key, model, base); close() }, icon = Sym.Check)
         }
     }
 }

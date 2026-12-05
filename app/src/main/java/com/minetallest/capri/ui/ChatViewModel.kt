@@ -72,14 +72,21 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.IO) { ChatHistory.save(ctx, snapshot) }
     }
 
-    val provider: AiProvider get() = CapriAi.provider(config?.provider?.takeIf { it.isNotBlank() } ?: Store.settings.value.aiProvider)
+    /** A node that only carries an endpoint is a custom one, so pointing base at a server is enough. */
+    val provider: AiProvider get() = CapriAi.provider(
+        config?.provider?.takeIf { it.isNotBlank() }
+            ?: if (config?.base?.isNotBlank() == true) AiProvider.CUSTOM.id else Store.settings.value.aiProvider
+    )
 
     val model: String get() = (config?.model?.takeIf { it.isNotBlank() } ?: Store.settings.value.aiModels[provider.id].orEmpty()).ifBlank { provider.model }
 
     /** Firebase's key first, then whatever was saved on this phone. */
     fun key(): String = config?.key?.takeIf { it.isNotBlank() } ?: Store.settings.value.aiKeys[provider.id].orEmpty()
 
-    val ready: Boolean get() = key().isNotBlank() || provider == AiProvider.CUSTOM
+    fun base(): String = config?.base?.takeIf { it.isNotBlank() } ?: Store.settings.value.aiBaseUrl
+
+    /** A custom endpoint needs an address; everyone else needs a key. */
+    val ready: Boolean get() = if (provider == AiProvider.CUSTOM) base().isNotBlank() else key().isNotBlank()
 
     fun greeting(): String = config?.greeting.orEmpty()
 
@@ -91,13 +98,14 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** A key typed on this phone, for running before (or without) the Firebase node. */
-    fun saveLocalKey(providerId: String, apiKey: String, modelId: String) {
+    fun saveLocalKey(providerId: String, apiKey: String, modelId: String, baseUrl: String = "") {
         val p = CapriAi.provider(providerId)
         Store.settings.update { s: Settings ->
             s.copy(
                 aiProvider = p.id,
                 aiKeys = if (apiKey.isBlank()) s.aiKeys - p.id else s.aiKeys + (p.id to apiKey.trim()),
                 aiModels = if (modelId.isBlank()) s.aiModels - p.id else s.aiModels + (p.id to modelId.trim()),
+                aiBaseUrl = if (p == AiProvider.CUSTOM) baseUrl.trim() else s.aiBaseUrl,
             )
         }
         problem = null
@@ -120,7 +128,7 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 val turns = messages.take(messages.lastIndex).filter { !it.error && it.text.isNotBlank() }.takeLast(20)
                     .map { CapriAi.Turn(it.user, it.text) }
-                val out = CapriAi.stream(p, k, m, s.aiBaseUrl, system, turns) { t -> reply.text = t }
+                val out = CapriAi.stream(p, k, m, base(), system, turns) { t -> reply.text = t }
                 reply.text = out.trim()
             } catch (e: CancellationException) {
                 if (reply.text.isBlank()) messages.remove(reply) else reply.stopped = true

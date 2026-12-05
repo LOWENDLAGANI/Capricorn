@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "701545101238",
+    "project_id": "capric",
+    "storage_bucket": "capric.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:701545101238:android:4a464b55d35dc9e93e7317",
+        "android_client_info": {
+          "package_name": "com.minetallest.capri"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvK7fz1gsGyv18_E9WQW8Oe1cGNKVVHfk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

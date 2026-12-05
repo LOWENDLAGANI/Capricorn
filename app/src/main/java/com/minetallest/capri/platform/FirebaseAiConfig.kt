@@ -18,14 +18,17 @@ import java.util.concurrent.TimeUnit
  * Set [DATABASE_URL] to the database root, e.g. "https://<project>-default-rtdb.firebaseio.com", and put this
  * under config/ai in the console:
  *
- *   { "key": "AIza...", "provider": "gemini", "model": "gemini-2.5-flash", "system": "", "greeting": "" }
+ *   { "key": "AIza...", "provider": "gemini", "model": "gemini-2.5-flash", "system": "", "greeting": "", "base": "" }
+ *
+ * To chat with your own server instead, set provider to "custom" and base to its OpenAI-compatible address, e.g.
+ * "https://my-host/v1" (the app appends /chat/completions). A blank base falls back to the address saved on the phone.
  *
  * Only the read side matters here, so the database rules need `config` readable (".read": true on /config).
  * A key served this way is as public as one shipped in the APK; the win is that it can be rotated without a release.
  */
 object FirebaseAiConfig {
     /** "" keeps the app offline-only until a database is pointed at. */
-    const val DATABASE_URL = ""
+    const val DATABASE_URL = "https://capric-default-rtdb.firebaseio.com"
 
     /** Node inside the database, fetched as <DATABASE_URL>/config/ai.json */
     const val PATH = "config/ai"
@@ -46,6 +49,9 @@ object FirebaseAiConfig {
         val system: String = "",
         /** Optional line shown on the empty screen instead of the default one. */
         val greeting: String = "",
+
+        /** Your own OpenAI-compatible endpoint, used by the "custom" provider. e.g. "https://my-host/v1". */
+        val base: String = "",
     )
 
     @Serializable
