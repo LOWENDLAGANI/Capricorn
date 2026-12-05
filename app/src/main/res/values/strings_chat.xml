@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_title">Capri</string>
+    <string name="chat_subtitle_ready">%1$s</string>
+    <string name="chat_subtitle_off">Not connected yet</string>
+    <string name="chat_empty_title">How can I help?</string>
+    <string name="chat_empty_body">Ask me anything: write, explain, plan, or think something through together.</string>
+    <string name="chat_hint">Message</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_new">New chat</string>
+    <string name="chat_thinking">Thinking…</string>
+    <string name="chat_stopped">You stopped this reply</string>
+    <string name="chat_setup_title">Connect a model</string>
+    <string name="chat_setup_body">This chat reads its key from Firebase. Set it up in the console, or use your own key on this phone.</string>
+    <string name="chat_setup_action">Use my own key</string>
+    <string name="chat_key_title">Your key</string>
+    <string name="chat_key_subtitle">Saved on this phone only. A key from Firebase, when it has one, wins over this.</string>
+    <string name="chat_key_label">API key</string>
+    <string name="chat_key_model">Model</string>
+    <string name="chat_key_model_hint">Leave empty for the provider default</string>
+    <string name="chat_key_save">Save</string>
+    <string name="chat_retry_remote">Check Firebase again</string>
+    <string name="chat_config_loaded">From Firebase</string>
+    <string-array name="chat_starters">
+        <item>Explain something I am curious about</item>
+        <item>Help me write a message</item>
+        <item>Plan my week with me</item>
+    </string-array>
+</resources>

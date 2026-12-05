@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Storey By Minetallest</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="package_name">com.minetallest.storey</string>
+    <string name="custom_url_scheme">com.minetallest.storey</string>
+</resources>
